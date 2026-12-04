@@ -5,7 +5,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { withPreviewTags } from '../js/puzzle-preview.js';
+import { describePuzzleLink, previewSVG, withPreviewTags } from '../js/puzzle-preview.js';
 
 const PAGE = `<!DOCTYPE html>
 <html>
@@ -50,3 +50,12 @@ for (const title of ['Cost $& more', 'Before $` this', 'After $\' that', 'Named 
     });
 }
 
+test('a long title with no spaces is drawn quickly', () => {
+    const description = describePuzzleLink(`/puzzle/${'0'.repeat(81)}`);
+    const started = performance.now();
+
+    const svg = previewSVG({ ...description, pictureTitle: 'W'.repeat(2000), byline: `by ${'m'.repeat(2000)}` }, 'data:image/png;base64,');
+
+    assert.ok(performance.now() - started < 1000, `took ${Math.round(performance.now() - started)} ms`);
+    assert.ok(svg.includes('…'));
+});
