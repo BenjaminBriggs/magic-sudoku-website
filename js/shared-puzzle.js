@@ -24,8 +24,8 @@ const SHARED_PUZZLE_LEVELS = [
     { name: 'Advanced', tone: 'red' }, // 2 hard
     { name: 'Expert', tone: 'sky' }, // 3 expert
     { name: 'Master', tone: 'blue' }, // 4 professional
-    { name: 'Custom', tone: 'purple' }, // 5 custom
-    { name: 'Grandmaster', tone: 'purple' }, // 6 grandmaster
+    { name: 'Custom', tone: 'grey' }, // 5 custom
+    { name: 'Grandmaster', tone: 'grey' }, // 6 grandmaster
 ];
 
 function base64UrlToBytes(text) {
