@@ -308,8 +308,7 @@
     <script src="/js/app-store.js"></script>
     <script type="module">
         import { decodeSharedPuzzle } from '/js/shared-puzzle.js';
-
-        const APP_STORE_URL = 'https://apps.apple.com/app/magic-sudoku/id6742204685';
+        import { linkToApp, renderBoard } from '/js/puzzle-page.js';
 
         document.addEventListener('DOMContentLoaded', function () {
             const payload = getSharedPayload();
@@ -329,7 +328,7 @@
             view.classList.remove('hidden');
             view.classList.add('grid');
             showDetails(puzzle);
-            renderGrid(puzzle.givens);
+            renderBoard(document.getElementById('sudoku-board'), puzzle.givens);
             setupButtons(payload, puzzle.givens);
         });
 
@@ -374,50 +373,6 @@
             document.getElementById('clue-count').textContent = `${clues} clues`;
         }
 
-        function boxIndex(index) {
-            return Math.floor(Math.floor(index / 9) / 3) * 3 + Math.floor((index % 9) / 3);
-        }
-
-        function isPeer(a, b) {
-            return Math.floor(a / 9) === Math.floor(b / 9) || a % 9 === b % 9 || boxIndex(a) === boxIndex(b);
-        }
-
-        function renderGrid(givens) {
-            const board = document.getElementById('sudoku-board');
-            const cells = [];
-            let selected = null;
-
-            function select(index) {
-                selected = selected === index ? null : index;
-                const digit = selected === null ? '0' : givens.charAt(selected);
-                cells.forEach((cell, i) => {
-                    const isFocus = i === selected;
-                    const isSame = isFocus === false && digit !== '0' && givens.charAt(i) === digit;
-                    const isRelated = selected !== null && isFocus === false && isSame === false && isPeer(selected, i);
-                    cell.classList.toggle('is-focus', isFocus);
-                    cell.classList.toggle('is-same', isSame);
-                    cell.classList.toggle('is-peer', isRelated);
-                });
-            }
-
-            for (let i = 0; i < 81; i++) {
-                const row = Math.floor(i / 9);
-                const col = i % 9;
-                const value = givens.charAt(i);
-                const cell = document.createElement('button');
-                cell.type = 'button';
-                if (value !== '0') {
-                    cell.textContent = value;
-                    cell.classList.add('given');
-                }
-                if (col % 3 === 2) cell.classList.add(col === 8 ? 'last-col' : 'edge-r');
-                if (row % 3 === 2) cell.classList.add(row === 8 ? 'last-row' : 'edge-b');
-                cell.addEventListener('click', () => select(i));
-                board.appendChild(cell);
-                cells.push(cell);
-            }
-        }
-
         function setupButtons(payload, givens) {
             const copyButton = document.getElementById('copy-string-btn');
             copyButton.addEventListener('click', async () => {
@@ -432,33 +387,11 @@
 
             document.getElementById('print-btn').addEventListener('click', () => window.print());
 
-            const appDeepLink = `magic-sudoku://c/${payload}`;
-            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
-                || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-            const isMac = navigator.platform === 'MacIntel' && isIOS === false;
-            const openInAppBtn = document.getElementById('open-in-app-btn');
-
             // Other platforms can't run the app: keep the App Store link
-            if (isIOS === false && isMac === false) {
+            const openInAppBtn = document.getElementById('open-in-app-btn');
+            if (linkToApp(openInAppBtn, `magic-sudoku://c/${payload}`) === null) {
                 openInAppBtn.textContent = 'Get Magic Sudoku';
-                return;
             }
-
-            openInAppBtn.href = appDeepLink;
-            if (isIOS === false) return;
-
-            openInAppBtn.addEventListener('click', function (e) {
-                e.preventDefault();
-                if (APP_RELEASED === false) {
-                    window.location.href = appDeepLink;
-                    return;
-                }
-                const fallbackTimer = setTimeout(() => { window.location.href = APP_STORE_URL; }, 1500);
-                const cancelFallback = () => clearTimeout(fallbackTimer);
-                document.addEventListener('visibilitychange', cancelFallback, { once: true });
-                window.addEventListener('pagehide', cancelFallback, { once: true });
-                window.location.href = appDeepLink;
-            });
         }
     </script>
 </body>

@@ -99,8 +99,8 @@
 
     <script src="/js/includes.js"></script>
     <script src="/js/app-store.js"></script>
-    <script>
-        const APP_STORE_URL = 'https://apps.apple.com/app/magic-sudoku/id6742204685';
+    <script type="module">
+        import { linkToApp } from '/js/puzzle-page.js';
 
         document.addEventListener('DOMContentLoaded', function () {
             const date = getDailyDate();
@@ -140,34 +140,12 @@
             setupPlayButton(date.string);
         }
 
+        // Other platforms can't run the app: keep the App Store link
         function setupPlayButton(dateString) {
-            const appDeepLink = `magic-sudoku://daily/${dateString}`;
-            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
-                || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-            const isMac = navigator.platform === 'MacIntel' && isIOS === false;
             const openInAppBtn = document.getElementById('open-in-app-btn');
-
-            // Other platforms can't run the app: keep the App Store link
-            if (isIOS === false && isMac === false) {
+            if (linkToApp(openInAppBtn, `magic-sudoku://daily/${dateString}`) === null) {
                 openInAppBtn.textContent = 'Get Magic Sudoku';
-                return;
             }
-
-            openInAppBtn.href = appDeepLink;
-            if (isIOS === false) return;
-
-            openInAppBtn.addEventListener('click', function (e) {
-                e.preventDefault();
-                if (APP_RELEASED === false) {
-                    window.location.href = appDeepLink;
-                    return;
-                }
-                const fallbackTimer = setTimeout(() => { window.location.href = APP_STORE_URL; }, 1500);
-                const cancelFallback = () => clearTimeout(fallbackTimer);
-                document.addEventListener('visibilitychange', cancelFallback, { once: true });
-                window.addEventListener('pagehide', cancelFallback, { once: true });
-                window.location.href = appDeepLink;
-            });
         }
     </script>
 </body>
