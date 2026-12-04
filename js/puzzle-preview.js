@@ -113,10 +113,13 @@ export function withPreviewTags(html, preview, pageURL) {
         .map(([kind, key, value]) => `<meta ${kind}="${key}" content="${escapeHTML(value)}">`)
         .join('\n    ');
 
+    // Replacer functions, not strings: in a replacement string, a setter's $& or $` would put
+    // the matched tag or the page before it into the head.
+    const title = `<title>${escapeHTML(preview.title)} - Magic Sudoku</title>`;
     return html
         .replace(/<meta\s+(?:property|name)="(?:og|twitter):[^"]*"[^>]*>\s*/g, '')
-        .replace(/<title>[^<]*<\/title>/, `<title>${escapeHTML(preview.title)} - Magic Sudoku</title>`)
-        .replace('</head>', `    ${tags}\n</head>`);
+        .replace(/<title>[^<]*<\/title>/, () => title)
+        .replace('</head>', () => `    ${tags}\n</head>`);
 }
 
 // MARK: - Picture
