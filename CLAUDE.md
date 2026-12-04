@@ -22,6 +22,8 @@ Static marketing website for Magic Sudoku, an iPhone, iPad and Mac Sudoku app. N
 - `learn/*.html` (the rest) — A page per technique guide, generated: don't edit by hand
 - `privacy.html`, `support.html` — Standard pages
 
+`puzzle.html`, `shared.html` and `daily.html` import `js/puzzle-page.js` (an ES module) for the board and the button that opens the link in the app.
+
 ### Shared Components
 
 Header and footer are in `includes/` and loaded client-side. Every page must include:
@@ -48,7 +50,8 @@ Tailwind config is defined inline in each page's `<head>`. Colors mirror the iOS
 - `/c/*` — rewritten to `shared.html` (the page reads the payload from the path)
 - `/daily/*` — rewritten to `daily.html` (the page reads the date from the path)
 - `/og/*` — puzzle link pictures, drawn by an edge function (below)
-- `/*` — SPA fallback to `index.html`
+- Repo files that aren't part of the site (`CLAUDE.md`, `netlify/`, `scripts/`, `data/`, `tests/` and others) answer 404
+- Anything else that isn't a file falls through to Netlify's `404.html`
 
 Configured in both `netlify.toml` and `_redirects` (Netlify uses both).
 
@@ -82,6 +85,14 @@ python3 -m http.server 8080
 ```
 
 Note: the include system uses `fetch()`, so you need an HTTP server (not `file://`).
+
+### Tests
+
+```bash
+node --test tests/
+```
+
+No dependencies. `tests/fixtures/share-links.json` is a copy of the app's golden share links (`PuzzleDistribution/Tests/PuzzleDistributionTests/Fixtures/share-links.json` in the app repo): copy it again whenever the app's changes, and `js/shared-puzzle.js` must read every link in it.
 
 ### Learn Pages
 

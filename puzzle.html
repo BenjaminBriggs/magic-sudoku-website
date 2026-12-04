@@ -35,10 +35,11 @@
 
         // Safari reads the Smart App Banner tag while parsing <head>, so add it here rather than on DOMContentLoaded
         (function () {
+            // Only a real puzzle: anything else in the link would be written into the tag's content
             const puzzleId = getPuzzleId();
             const metaTag = document.createElement('meta');
             metaTag.name = 'apple-itunes-app';
-            metaTag.content = puzzleId
+            metaTag.content = /^[0-9]{81}$/.test(puzzleId ?? '')
                 ? `app-id=6742204685, app-argument=magic-sudoku://puzzle/${puzzleId}`
                 : 'app-id=6742204685';
             document.head.appendChild(metaTag);
@@ -284,8 +285,8 @@
     <script src="/js/includes.js"></script>
     <script src="/js/app-store.js"></script>
 
-    <script>
-        const APP_STORE_URL = 'https://apps.apple.com/app/magic-sudoku/id6742204685';
+    <script type="module">
+        import { linkToApp, renderBoard } from '/js/puzzle-page.js';
 
         document.addEventListener('DOMContentLoaded', function () {
             const puzzleId = getPuzzleId();
@@ -302,104 +303,16 @@
                 return;
             }
 
-            renderSudokuPuzzle(puzzleId);
+            renderBoard(document.getElementById('sudoku-board'), puzzleId);
             setupAppButtons(puzzleId);
         });
 
-        function boxIndex(index) {
-            return Math.floor(Math.floor(index / 9) / 3) * 3 + Math.floor((index % 9) / 3);
-        }
-
-        function isPeer(a, b) {
-            return Math.floor(a / 9) === Math.floor(b / 9)
-                || a % 9 === b % 9
-                || boxIndex(a) === boxIndex(b);
-        }
-
-        function renderSudokuPuzzle(puzzleString) {
-            const board = document.getElementById('sudoku-board');
-            const cells = [];
-            let selected = null;
-
-            // Tapping a cell highlights its row, column and box, plus matching digits; tapping again clears it
-            function select(index) {
-                selected = selected === index ? null : index;
-                const digit = selected === null ? '0' : puzzleString.charAt(selected);
-
-                cells.forEach((cell, i) => {
-                    const isFocus = i === selected;
-                    const isSame = isFocus === false && digit !== '0' && puzzleString.charAt(i) === digit;
-                    const isRelated = selected !== null && isFocus === false && isSame === false && isPeer(selected, i);
-
-                    cell.classList.toggle('is-focus', isFocus);
-                    cell.classList.toggle('is-same', isSame);
-                    cell.classList.toggle('is-peer', isRelated);
-                });
-            }
-
-            for (let i = 0; i < 81; i++) {
-                const row = Math.floor(i / 9);
-                const col = i % 9;
-                const value = puzzleString.charAt(i);
-                const cell = document.createElement('button');
-                cell.type = 'button';
-
-                if (value !== '0') {
-                    cell.textContent = value;
-                    cell.classList.add('given');
-                }
-
-                if (col % 3 === 2) cell.classList.add(col === 8 ? 'last-col' : 'edge-r');
-                if (row % 3 === 2) cell.classList.add(row === 8 ? 'last-row' : 'edge-b');
-
-                cell.addEventListener('click', () => select(i));
-                board.appendChild(cell);
-                cells.push(cell);
-            }
-
-        }
-
+        // Other platforms keep the App Store link as the only action
         function setupAppButtons(puzzleId) {
-            const appDeepLink = `magic-sudoku://puzzle/${puzzleId}`;
-
-            // iPadOS Safari reports a Mac user agent, so also treat a touch-enabled "Mac" as iOS
-            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
-                || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-            const isMac = navigator.platform === 'MacIntel' && isIOS === false;
-
-            // Other platforms keep the App Store link as the only action
-            if (isIOS === false && isMac === false) return;
-
             const openInAppBtn = document.getElementById('open-in-app-btn');
+            if (linkToApp(openInAppBtn, `magic-sudoku://puzzle/${puzzleId}`) === null) return;
             openInAppBtn.textContent = 'Play in Magic Sudoku';
-            openInAppBtn.href = appDeepLink;
             if (APP_RELEASED) document.getElementById('app-store-btn').style.display = '';
-
-            // Mac: a plain deep link; the App Store button covers the case where the app isn't installed
-            if (isIOS === false) return;
-
-            openInAppBtn.addEventListener('click', function (e) {
-                e.preventDefault();
-
-                // Before release there's no App Store page to fall back to (TestFlight testers still get the deep link)
-                if (APP_RELEASED === false) {
-                    window.location.href = appDeepLink;
-                    return;
-                }
-
-                // iOS: Set a fallback timer to redirect to the App Store if the app isn't installed
-                const fallbackTimer = setTimeout(() => {
-                    window.location.href = APP_STORE_URL;
-                }, 1500); // Longer timeout for better chance at detecting if app opened
-
-                // If the app opened, Safari goes to the background; cancel so returning doesn't jump to the App Store
-                const cancelFallback = () => clearTimeout(fallbackTimer);
-                document.addEventListener('visibilitychange', cancelFallback, { once: true });
-                window.addEventListener('pagehide', cancelFallback, { once: true });
-
-                // Try to launch the app
-                window.location.href = appDeepLink;
-            });
         }
     </script>
 </body>

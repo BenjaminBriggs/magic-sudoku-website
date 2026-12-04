@@ -1,0 +1,185 @@
+[
+  {
+    "name" : "bare",
+    "payload" : "ASCFQ2JA_ZzHXQS4AIVBcpYjSWV1OSGWV1lzYUgjmA",
+    "puzzle" : {
+      "allowsHints" : true,
+      "author" : "",
+      "givens" : "800005040100007209600020030000004965750390021900650007590703610400000800203980000",
+      "instructions" : "",
+      "link" : "",
+      "showsRatingBeforeSolving" : false,
+      "solvedNote" : "",
+      "title" : ""
+    }
+  },
+  {
+    "name" : "no hints, rating shown",
+    "payload" : "AUCFQ2JA_ZzHXQS4AIVBcpYjSWV1OSGWV1lzYUgjmA",
+    "puzzle" : {
+      "allowsHints" : false,
+      "author" : "",
+      "givens" : "800005040100007209600020030000004965750390021900650007590703610400000800203980000",
+      "instructions" : "",
+      "link" : "",
+      "showsRatingBeforeSolving" : true,
+      "solvedNote" : "",
+      "title" : ""
+    }
+  },
+  {
+    "name" : "every detail",
+    "payload" : "Ad-FQ2JA_ZzHXQS4AIVBcpYjSWV1OSGWV1lzYUgjmAIOEU1pZG5pZ2h0IFBpbndoZWVsCkJlbiBCcmlnZ3MZTm9ybWFsIHN1ZG9rdSBydWxlcy4g8J-MgBNUaGFua3MgZm9yIHNvbHZpbmchE2h0dHBzOi8vZXhhbXBsZS5jb20",
+    "puzzle" : {
+      "allowsHints" : false,
+      "author" : "Ben Briggs",
+      "estimatedMinutes" : 14,
+      "givens" : "800005040100007209600020030000004965750390021900650007590703610400000800203980000",
+      "instructions" : "Normal sudoku rules. 🌀",
+      "level" : "hard",
+      "link" : "https://example.com",
+      "showsRatingBeforeSolving" : true,
+      "solvedNote" : "Thanks for solving!",
+      "title" : "Midnight Pinwheel"
+    }
+  },
+  {
+    "name" : "long text, two-byte length",
+    "payload" : "ASWFQ2JA_ZzHXQS4AIVBcpYjSWV1OSGWV1lzYUgjmBLDnG7Dr2PDtmTDqSDmlbDni6zEAUxvb2sgYXQgdGhlIDFzIGluIHJvd3MgMiBhbmQgOC4gTG9vayBhdCB0aGUgMXMgaW4gcm93cyAyIGFuZCA4LiBMb29rIGF0IHRoZSAxcyBpbiByb3dzIDIgYW5kIDguIExvb2sgYXQgdGhlIDFzIGluIHJvd3MgMiBhbmQgOC4gTG9vayBhdCB0aGUgMXMgaW4gcm93cyAyIGFuZCA4LiBMb29rIGF0IHRoZSAxcyBpbiByb3dzIDIgYW5kIDguIPCfjIA",
+    "puzzle" : {
+      "allowsHints" : true,
+      "author" : "",
+      "givens" : "800005040100007209600020030000004965750390021900650007590703610400000800203980000",
+      "instructions" : "Look at the 1s in rows 2 and 8. Look at the 1s in rows 2 and 8. Look at the 1s in rows 2 and 8. Look at the 1s in rows 2 and 8. Look at the 1s in rows 2 and 8. Look at the 1s in rows 2 and 8. 🌀",
+      "link" : "",
+      "showsRatingBeforeSolving" : false,
+      "solvedNote" : "",
+      "title" : "Ünïcödé 数独"
+    }
+  },
+  {
+    "name" : "Beginner",
+    "payload" : "AaCFQ2JA_ZzHXQS4AIVBcpYjSWV1OSGWV1lzYUgjmAAD",
+    "puzzle" : {
+      "allowsHints" : true,
+      "author" : "",
+      "estimatedMinutes" : 3,
+      "givens" : "800005040100007209600020030000004965750390021900650007590703610400000800203980000",
+      "instructions" : "",
+      "level" : "easy",
+      "link" : "",
+      "showsRatingBeforeSolving" : false,
+      "solvedNote" : "",
+      "title" : ""
+    }
+  },
+  {
+    "name" : "Intermediate",
+    "payload" : "AaCFQ2JA_ZzHXQS4AIVBcpYjSWV1OSGWV1lzYUgjmAEI",
+    "puzzle" : {
+      "allowsHints" : true,
+      "author" : "",
+      "estimatedMinutes" : 8,
+      "givens" : "800005040100007209600020030000004965750390021900650007590703610400000800203980000",
+      "instructions" : "",
+      "level" : "medium",
+      "link" : "",
+      "showsRatingBeforeSolving" : false,
+      "solvedNote" : "",
+      "title" : ""
+    }
+  },
+  {
+    "name" : "Advanced",
+    "payload" : "AaCFQ2JA_ZzHXQS4AIVBcpYjSWV1OSGWV1lzYUgjmAIP",
+    "puzzle" : {
+      "allowsHints" : true,
+      "author" : "",
+      "estimatedMinutes" : 15,
+      "givens" : "800005040100007209600020030000004965750390021900650007590703610400000800203980000",
+      "instructions" : "",
+      "level" : "hard",
+      "link" : "",
+      "showsRatingBeforeSolving" : false,
+      "solvedNote" : "",
+      "title" : ""
+    }
+  },
+  {
+    "name" : "Expert",
+    "payload" : "AaCFQ2JA_ZzHXQS4AIVBcpYjSWV1OSGWV1lzYUgjmAMZ",
+    "puzzle" : {
+      "allowsHints" : true,
+      "author" : "",
+      "estimatedMinutes" : 25,
+      "givens" : "800005040100007209600020030000004965750390021900650007590703610400000800203980000",
+      "instructions" : "",
+      "level" : "expert",
+      "link" : "",
+      "showsRatingBeforeSolving" : false,
+      "solvedNote" : "",
+      "title" : ""
+    }
+  },
+  {
+    "name" : "Master",
+    "payload" : "AaCFQ2JA_ZzHXQS4AIVBcpYjSWV1OSGWV1lzYUgjmAT_",
+    "puzzle" : {
+      "allowsHints" : true,
+      "author" : "",
+      "estimatedMinutes" : 255,
+      "givens" : "800005040100007209600020030000004965750390021900650007590703610400000800203980000",
+      "instructions" : "",
+      "level" : "professional",
+      "link" : "",
+      "showsRatingBeforeSolving" : false,
+      "solvedNote" : "",
+      "title" : ""
+    }
+  },
+  {
+    "name" : "Custom, no estimate",
+    "payload" : "AaCFQ2JA_ZzHXQS4AIVBcpYjSWV1OSGWV1lzYUgjmAUA",
+    "puzzle" : {
+      "allowsHints" : true,
+      "author" : "",
+      "givens" : "800005040100007209600020030000004965750390021900650007590703610400000800203980000",
+      "instructions" : "",
+      "level" : "custom",
+      "link" : "",
+      "showsRatingBeforeSolving" : false,
+      "solvedNote" : "",
+      "title" : ""
+    }
+  },
+  {
+    "name" : "Grandmaster",
+    "payload" : "AaCFQ2JA_ZzHXQS4AIVBcpYjSWV1OSGWV1lzYUgjmAYo",
+    "puzzle" : {
+      "allowsHints" : true,
+      "author" : "",
+      "estimatedMinutes" : 40,
+      "givens" : "800005040100007209600020030000004965750390021900650007590703610400000800203980000",
+      "instructions" : "",
+      "level" : "grandmaster",
+      "link" : "",
+      "showsRatingBeforeSolving" : false,
+      "solvedNote" : "",
+      "title" : ""
+    }
+  },
+  {
+    "name" : "odd number of givens",
+    "payload" : "ASK2Yn6t9bvFKec_gFJ0iRJ3Q4FpiSMXQhc5Y3ZFlXh2lUIUh5YwA0FkYQ",
+    "puzzle" : {
+      "allowsHints" : true,
+      "author" : "Ada",
+      "givens" : "502704800910002007743810609089023174020170396037640005090050700876900542001487963",
+      "instructions" : "",
+      "link" : "",
+      "showsRatingBeforeSolving" : false,
+      "solvedNote" : "",
+      "title" : ""
+    }
+  }
+]

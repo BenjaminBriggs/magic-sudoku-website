@@ -113,10 +113,13 @@ export function withPreviewTags(html, preview, pageURL) {
         .map(([kind, key, value]) => `<meta ${kind}="${key}" content="${escapeHTML(value)}">`)
         .join('\n    ');
 
+    // Replacer functions, not strings: in a replacement string, a setter's $& or $` would put
+    // the matched tag or the page before it into the head.
+    const title = `<title>${escapeHTML(preview.title)} - Magic Sudoku</title>`;
     return html
         .replace(/<meta\s+(?:property|name)="(?:og|twitter):[^"]*"[^>]*>\s*/g, '')
-        .replace(/<title>[^<]*<\/title>/, `<title>${escapeHTML(preview.title)} - Magic Sudoku</title>`)
-        .replace('</head>', `    ${tags}\n</head>`);
+        .replace(/<title>[^<]*<\/title>/, () => title)
+        .replace('</head>', () => `    ${tags}\n</head>`);
 }
 
 // MARK: - Picture
@@ -245,6 +248,16 @@ function boardSVG(givens, side) {
 // largest it fits at whole words.
 const TITLE_SIZES = [[84, 2], [68, 3], [56, 3]];
 
+// More characters than the picture's lines hold at the smallest size. The app caps a title and
+// a name at 60, but a link can be written by hand, and wrapping a long word measures every
+// prefix of it: a 2,000-character title took seconds, past the edge function's time.
+const MOST_DRAWN = 120;
+
+function clipped(text) {
+    const characters = [...text];
+    return characters.length > MOST_DRAWN ? characters.slice(0, MOST_DRAWN).join('') : text;
+}
+
 // The picture: the board tilted and running off the right edge, so it shows the puzzle without
 // giving all of it away, beside the rating, the title, who made it and the Magic Sudoku mark.
 // The app's own picture for Messages is drawn alike. `iconDataURL` is the app icon as a data: URL.
@@ -258,8 +271,8 @@ export function previewSVG(preview, iconDataURL) {
     const margin = 64;
     const textWidthLimit = panelWidth - 2 * margin;
 
-    const title = DRAWABLE.test(preview.pictureTitle) ? preview.pictureTitle : 'Sudoku';
-    const byline = DRAWABLE.test(preview.byline) ? preview.byline : '';
+    const title = DRAWABLE.test(preview.pictureTitle) ? clipped(preview.pictureTitle) : 'Sudoku';
+    const byline = DRAWABLE.test(preview.byline) ? clipped(preview.byline) : '';
 
     const tracking = (size) => size * -0.018;
     let titleSize = 0;

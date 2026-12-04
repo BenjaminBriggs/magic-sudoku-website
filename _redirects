@@ -6,6 +6,7 @@
 /netlify/* /404.html 404!
 /scripts/* /404.html 404!
 /data/* /404.html 404!
+/tests/* /404.html 404!
 /.well-known/* /.well-known/:splat 200
 /privacy /privacy.html 200
 /terms /terms.html 200
