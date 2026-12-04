@@ -139,7 +139,7 @@ const LEVEL_COLORS = {
     green: '#B4BD55',
     orange: '#F4C070',
     red: '#F69B7B',
-    purple: '#B1ABA1',
+    grey: '#B1ABA1',
     blue: '#BFD7C9',
     sky: '#9DBFE4',
 };
