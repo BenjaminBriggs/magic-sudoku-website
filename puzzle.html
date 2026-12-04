@@ -35,10 +35,11 @@
 
         // Safari reads the Smart App Banner tag while parsing <head>, so add it here rather than on DOMContentLoaded
         (function () {
+            // Only a real puzzle: anything else in the link would be written into the tag's content
             const puzzleId = getPuzzleId();
             const metaTag = document.createElement('meta');
             metaTag.name = 'apple-itunes-app';
-            metaTag.content = puzzleId
+            metaTag.content = /^[0-9]{81}$/.test(puzzleId ?? '')
                 ? `app-id=6742204685, app-argument=magic-sudoku://puzzle/${puzzleId}`
                 : 'app-id=6742204685';
             document.head.appendChild(metaTag);
